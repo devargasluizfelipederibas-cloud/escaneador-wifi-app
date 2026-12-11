@@ -4,7 +4,17 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp">
-
+    <Button
+        android:id="@+id/botaoScanner"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:text="📡 ABRIR NEXUS SCANNER"
+        android:textSize="17sp"
+        android:background="#8B5CF6"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp"/>
+    
     <Button
         android:id="@+id/botaoEscanear"
         android:layout_width="wrap_content"
