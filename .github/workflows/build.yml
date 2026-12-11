@@ -18,21 +18,20 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Grant execute permission
+    - name: Create Gradle Wrapper
       run: |
-        chmod +x gradlew 2>/dev/null || true
-        ls -la
+        mkdir -p gradle/wrapper
+        echo "distributionBase=GRADLE_USER_HOME" > gradle/wrapper/gradle-wrapper.properties
+        echo "distributionPath=wrapper/dists" >> gradle/wrapper/gradle-wrapper.properties
+        echo "distributionUrl=https\://services.gradle.org/distributions/gradle-8.2-bin.zip" >> gradle/wrapper/gradle-wrapper.properties
+        echo "zipStoreBase=GRADLE_USER_HOME" >> gradle/wrapper/gradle-wrapper.properties
+        echo "zipStorePath=wrapper/dists" >> gradle/wrapper/gradle-wrapper.properties
+        curl -L https://raw.githubusercontent.com/gradle/gradle/v8.2.0/gradlew -o gradlew
+        chmod +x gradlew
+        curl -L https://raw.githubusercontent.com/gradle/gradle/v8.2.0/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
 
     - name: Build Debug APK
-      run: |
-        if [ -f ./gradlew ]; then
-          ./gradlew :app:assembleDebug
-        else
-          # Cria o gradlew se não existir
-          gradle wrapper --gradle-version 8.2
-          chmod +x gradlew
-          ./gradlew :app:assembleDebug
-        fi
+      run: ./gradlew :app:assembleDebug
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
