@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#0F172A">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📡 NEXUS SCANNER"
+        android:textSize="22sp"
+        android:textColor="#FFFFFF"
+        android:gravity="center"
+        android:textStyle="bold"
+        android:layout_marginBottom="20dp"/>
+
+    <Button
+        android:id="@+id/btnScanWiFi"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:text="🔄 ESCANEAR REDES"
+        android:textSize="17sp"
+        android:background="#38BDF8"
+        android:textColor="#000000"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:id="@+id/tvUltimaVarredura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Última varredura: —"
+        android:textSize="13sp"
+        android:textColor="#94A3B8"
+        android:gravity="center"
+        android:layout_marginBottom="16dp"/>
+
+    <ListView
+        android:id="@+id/listaRedesWiFi"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="#1E293B"
+        android:dividerHeight="1dp"/>
+
+</LinearLayout>
