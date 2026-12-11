@@ -11,6 +11,7 @@ class MainActivity : AppCompatActivity() {
         val texto = TextView(this)
         texto.text = "Nexus Connect — funcionando!"
         texto.textSize = 24f
+        texto.setPadding(40, 40, 40, 40)
         
         setContentView(texto)
     }
