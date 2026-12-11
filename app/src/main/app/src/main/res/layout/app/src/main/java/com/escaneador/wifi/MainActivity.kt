@@ -81,9 +81,21 @@ class MainActivity : AppCompatActivity() {
         redes.clear()
         for (r in resultados) {
             redes.add("${r.SSID}  |  Sinal: ${r.level} dBm")
+
+            // 🔍 AQUI É A NOVIDADE: procurar um PIN dentro do nome da rede
+            val pinEncontrado = extrairPinDoNomeDaRede(r.SSID)
+            if (pinEncontrado != null) {
+                Toast.makeText(this, "🔐 PIN ENCONTRADO NO ESCANEAMENTO: $pinEncontrado", Toast.LENGTH_LONG).show()
+            }
         }
         val adaptador = ArrayAdapter(this, android.R.layout.simple_list_item_1, redes)
         listaRedes.adapter = adaptador
         unregisterReceiver(wifiScanReceiver)
+    }
+
+    // 🧩 Função que busca números (PIN) dentro do nome da rede Wi‑Fi
+    private fun extrairPinDoNomeDaRede(nomeRede: String): String? {
+        val digitos = nomeRede.filter { it.isDigit() }
+        return if (digitos.length >= 6) digitos.take(6) else null
     }
 }
