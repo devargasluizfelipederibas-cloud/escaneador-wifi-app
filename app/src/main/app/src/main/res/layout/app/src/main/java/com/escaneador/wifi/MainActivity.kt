@@ -17,8 +17,8 @@ import androidx.core.app.ActivityCompat
 class MainActivity : AppCompatActivity() {
 
     private lateinit var wifiManager: WifiManager
-    private lateinit var listaRedes: ListView
-    private val redes = mutableListOf<String>()
+    private lateinit var redes: MutableList<String>
+    private lateinit var adaptador: ArrayAdapter<String>
 
     private val wifiScanReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -36,11 +36,21 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         wifiManager = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-        listaRedes = findViewById(R.id.listaRedes)
-        val btnScan: Button = findViewById(R.id.botaoEscanear)
+        redes = mutableListOf()
+        adaptador = ArrayAdapter(this, android.R.layout.simple_list_item_1, redes)
 
-        btnScan.setOnClickListener {
+        val listaRedes: ListView = findViewById(R.id.listaRedes)
+        listaRedes.adapter = adaptador
+
+        val botaoEscanear: Button = findViewById(R.id.botaoEscanear)
+        botaoEscanear.setOnClickListener {
             verificarPermissoes()
+        }
+
+        val botaoScanner: Button = findViewById(R.id.botaoScanner)
+        botaoScanner.setOnClickListener {
+            val irParaScanner = Intent(this, NexusScannerActivity::class.java)
+            startActivity(irParaScanner)
         }
     }
 
@@ -77,25 +87,38 @@ class MainActivity : AppCompatActivity() {
         ) {
             return
         }
+
         val resultados: List<ScanResult> = wifiManager.scanResults
         redes.clear()
-        for (r in resultados) {
-            redes.add("${r.SSID}  |  Sinal: ${r.level} dBm")
 
-            // 🔍 AQUI É A NOVIDADE: procurar um PIN dentro do nome da rede
+        for (r in resultados) {
+            val forca = calcularForca(r.level)
+            val frequencia = if (r.frequency > 4000) "5GHz" else "2.4GHz"
+            redes.add("${r.SSID}  |  Força: $forca  |  $frequencia")
+
             val pinEncontrado = extrairPinDoNomeDaRede(r.SSID)
             if (pinEncontrado != null) {
-                Toast.makeText(this, "🔐 PIN ENCONTRADO NO ESCANEAMENTO: $pinEncontrado", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "🔐 PIN ENCONTRADO: $pinEncontrado", Toast.LENGTH_LONG).show()
             }
         }
-        val adaptador = ArrayAdapter(this, android.R.layout.simple_list_item_1, redes)
-        listaRedes.adapter = adaptador
+
+        adaptador.notifyDataSetChanged()
         unregisterReceiver(wifiScanReceiver)
     }
 
-    // 🧩 Função que busca números (PIN) dentro do nome da rede Wi‑Fi
+    private fun calcularForca(level: Int): String {
+        return when {
+            level >= -50 -> "●●●●●"
+            level >= -60 -> "●●●●○"
+            level >= -70 -> "●●●○○"
+            level >= -80 -> "●●○○○"
+            else -> "●○○○○"
+        }
+    }
+
     private fun extrairPinDoNomeDaRede(nomeRede: String): String? {
-        val digitos = nomeRede.filter { it.isDigit() }
-        return if (digitos.length >= 6) digitos.take(6) else null
+        val padrao = Regex("""\d{6}""")
+        val resultado = padrao.find(nomeRede)
+        return resultado?.value
     }
 }
