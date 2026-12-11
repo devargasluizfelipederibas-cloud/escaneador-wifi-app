@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Gerador de PIN Seguro"
+        android:textSize="24sp"
+        android:layout_marginBottom="30dp"/>
+
+    <TextView
+        android:id="@+id/pinGerado"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:text="------"
+        android:textSize="32sp"
+        android:gravity="center"
+        android:padding="20dp"
+        android:background="#E8F5E9"
+        android:textColor="#2E7D32"
+        android:layout_marginBottom="30dp"/>
+
+    <Button
+        android:id="@+id/botaoGerar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🔄 Gerar Novo PIN"
+        android:paddingHorizontal="40dp"
+        android:paddingVertical="10dp"/>
+
+    <TextView
+        android:id="@+id/dicaSeguranca"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="💡 Um PIN aleatório é muito mais seguro!"
+        android:textSize="14sp"
+        android:layout_marginTop="30dp"
+        android:gravity="center"/>
+
+</LinearLayout>
