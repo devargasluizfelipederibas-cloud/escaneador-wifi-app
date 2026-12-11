@@ -3,9 +3,7 @@
 
     <application
         android:allowBackup="true"
-        android:label="Nexus Connect"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        android:label="Nexus Connect">
         
         <activity
             android:name=".MainActivity"
