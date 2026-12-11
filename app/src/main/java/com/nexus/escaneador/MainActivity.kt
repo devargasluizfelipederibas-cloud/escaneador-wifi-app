@@ -1,18 +1,19 @@
-package com.nexus.escaneador
+package com.nexus.escaneador;
 
-import android.os.Bundle
-import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.TextView;
 
-class MainActivity : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+public class MainActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         
-        val texto = TextView(this)
-        texto.text = "Nexus Connect — funcionando!"
-        texto.textSize = 24f
-        texto.setPadding(40, 40, 40, 40)
+        TextView texto = new TextView(this);
+        texto.setText("Nexus Connect — funcionando!");
+        texto.setTextSize(24);
+        texto.setPadding(40, 40, 40, 40);
         
-        setContentView(texto)
+        setContentView(texto);
     }
 }
